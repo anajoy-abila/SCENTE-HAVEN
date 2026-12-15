@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenté Haven</title>
+<link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <nav class="nav-left">
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/home/all-products}">All Products</a>
+        <a th:href="@{/home/promo-bundles}">Promo Bundles</a>
+    </nav>
+
+    <div class="nav-logo">
+        <img th:src="@{/image/logo2.png}" alt="Logo">
+    </div>
+
+    <div class="nav-icons">
+        <!--<a href="#">
+            <img th:src="@{/image/search.png}" alt="Search">
+        </a>-->
+        <a th:href="@{/home/profile}" id="userIcon">
+            <img th:src="@{/image/user.png}" alt="User">
+        </a>
+        <a th:href="@{/home/cart}">
+            <img th:src="@{/image/cart.png}" alt="Cart">
+        </a>
+       <!--<button type="button" id="logoutBtn" class="logout-btn">Log Out</button> -->
+    </div>
+
+</header>
+
+<section class="hero">
+    <img th:src="@{/image/cover_photo.png}" alt="Cover Photo">
+</section>
+
+<section class="collections">
+
+    <div class="collection-card">
+        <div class="collection-image">
+            <img th:src="@{/image/collection1.png}" alt="Collection">
+            <div class="collection-overlay">
+                <h3>SCENTED CANDLES COLLECTION</h3>
+                <p>4 variants</p>
+            </div>
+        </div>
+        <a th:href="@{/home/all-products(category=1)}">EXPLORE COLLECTION →</a>
+    </div>
+
+    <div class="collection-card">
+        <div class="collection-image">
+            <img th:src="@{/image/collection2.png}" alt="Collection">
+            <div class="collection-overlay">
+                <h3>LINEN SPRAY COLLECTION</h3>
+                <p>4 variants</p>
+            </div>
+        </div>
+        <a th:href="@{/home/all-products(category=2)}">EXPLORE COLLECTION →</a>
+    </div>
+
+    <div class="collection-card">
+        <div class="collection-image">
+            <img th:src="@{/image/collection3.png}" alt="Collection">
+            <div class="collection-overlay">
+                <h3>REED DIFFUSER COLLECTION</h3>
+                <p>4 variants</p>
+            </div>
+        </div>
+        <a th:href="@{/home/all-products(category=3)}">EXPLORE COLLECTION →</a>
+    </div>
+
+    <div class="collection-card">
+        <div class="collection-image">
+            <img th:src="@{/image/collection4.png}" alt="Collection">
+            <div class="collection-overlay">
+                <h3>CAR FRESHENER COLLECTION</h3>
+                <p>4 variants</p>
+            </div>
+        </div>
+        <a th:href="@{/home/all-products(category=4)}">EXPLORE COLLECTION →</a>
+    </div>
+
+</section>
+
+<section class="mood-section">
+
+    <div class="mood-text">
+        A scent for<br>
+        every mood.
+    </div>
+
+    <div class="mood-images">
+        <img th:src="@{/image/mood1.png}" alt="Mood 1">
+        <img th:src="@{/image/mood2.png}" alt="Mood 2">
+        <img th:src="@{/image/mood3.png}" alt="Mood 3">
+    </div>
+
+</section>
+
+<div class="white-space"></div>
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-column">
+            <h3>SHOP</h3>
+
+            <div class="footer-links">
+                <div>
+                    <a th:href="@{/home}">Home</a>
+                    <a th:href="@{/home/all-products}">All Products</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-column policies">
+            <h3>POLICIES</h3>
+
+            <div class="footer-links">
+                <div>
+                    <a th:href="@{/home/shipping-policy}">Shipping Policy</a>
+                    <a th:href="@{/home/returns-and-refunds}">Returns & Refunds</a>
+                </div>
+
+                <div>
+                    <a th:href="@{/home/terms-and-policies}">Terms & Policies</a>
+                    <a th:href="@{/home/privacy-policy}">Privacy Policies</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-logo">
+        <img th:src="@{/image/logo2.png}" alt="Footer Logo">
+    </div>
+
+</footer>
+<script th:src="@{/js/home.js}"></script>
+
+</body>
+</html>

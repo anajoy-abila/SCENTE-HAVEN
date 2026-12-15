@@ -1,0 +1,69 @@
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family:'Poppins', sans-serif; background:white; overflow-x:hidden; }
+.container{ width:100%; height:100vh; display:flex; flex-direction:column; }
+.top{ height:82px; background:#f5f5f5; display:flex; align-items:center; padding-left:42px; }
+.small-logo{ display:flex; align-items:center; }
+.top-logo{ width:140px; }
+.main{ min-height:calc(100vh - 164px); background:#f3f0b6; display:flex; justify-content:center; align-items:center; gap:45px; padding:20px 70px; }
+.left{ width:55%; text-align:center; }
+.main-logo{ width:760px; display:block; margin:auto; }
+.signup-card{ width:540px; height: 800px; background:#ffffff; border-radius:50px; padding:55px; display:flex; flex-direction:column; }
+.signup-card h1{ text-align:center; font-size:48px; font-weight:300; letter-spacing:1px; margin-bottom:45px; }
+form{ display:flex; flex-direction:column; align-items:center; }
+label{ width:100%; font-size:15px; margin-left:6px; color:#333; }
+input{ width:100%; height:52px; border:1px solid #666; margin-top:8px; margin-bottom:25px; padding:12px; background:#f7f7f7; font-size:15px; outline:none; }
+.password-box{ width:100%; position:relative; }
+.password-box input{ width:100%; padding-right:60px; }
+.toggle-password{ position:absolute; right:15px; top:50%; transform:translateY(-50%); width:24px; cursor:pointer; }
+button{ width:82%; height:52px; border:none; border-radius:30px; background:#f3efb3; font-size:16px; font-weight:bold; cursor:pointer; margin-top:20px; }
+button:hover{ background:#e7e096; }
+button:disabled{ opacity:0.6; cursor:not-allowed; }
+.login-link{ text-align:center; margin-top:60px; font-size:17px; line-height:35px; }
+.login-link a{ text-decoration:none; color:black; font-size:18px; font-weight:bold; }
+.bottom-space{ height:0px; background:#f5f5f5; }
+
+/* ✅ NEW — error and success message styles */
+.error-message{
+    width:100%;
+    background:#ffe0e0;
+    border:1px solid #e74c3c;
+    color:#c0392b;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:15px;
+    display:none;
+    text-align:center;
+}
+
+.success-message{
+    width:100%;
+    background:#d4edda;
+    border:1px solid #2ecc71;
+    color:#1a7a40;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:15px;
+    display:none;
+    text-align:center;
+}
+
+/* ✅ NEW — password strength indicator */
+.password-hint{
+    width:100%;
+    font-size:12px;
+    color:#888;
+    margin-top:-18px;
+    margin-bottom:15px;
+    margin-left:6px;
+}
+
+@media(max-width:1200px){
+    body{ overflow:auto; }
+    .container{ height:auto; }
+    .main{ height:auto; flex-direction:column; padding:40px 20px; }
+    .left{ width:100%; }
+    .main-logo{ width:90%; max-width:650px; }
+    .signup-card{ width:100%; max-width:540px; height:auto; }
+}

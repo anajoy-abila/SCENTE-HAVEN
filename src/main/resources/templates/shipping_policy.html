@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shipping Policy | Scenté Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/shippingpolicy.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <nav class="nav-left">
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/home/all-products}">All Products</a>
+        <a th:href="@{/home/promo-bundles}">Promo Bundles</a>
+    </nav>
+
+    <div class="nav-logo">
+        <img th:src="@{/image/logo2.png}" alt="Logo">
+    </div>
+
+    <div class="nav-icons">
+        <a th:src="@{/image/search.png}" alt="Search"></a>
+        <a th:src="@{/image/user.png}" alt="User"></a>
+        <a th:src="@{/image/cart.png}" alt="Cart"></a>
+    </div>
+
+</header>
+
+<!-- SHIPPING POLICY -->
+
+<section class="policy-section">
+
+    <h1 class="policy-title">
+        Shipping Policy
+    </h1>
+
+    <div class="policy-text">
+
+During Checkout, select the Cash-on-Delivery (COD) option.
+You will then receive your Cash-on-Delivery invoice through email,
+which will have payment instructions and reminders.
+
+Our Logistics staff will get in touch with you confirming your
+delivery details. For your safety, we will be strictly implementing
+No-Contact Delivery for all Metro Manila orders.
+
+Riders will be staying 2-3 meters away from the customer.
+Recipient signature upon delivery will no longer be required.
+
+Our riders will document the successful delivery with their own
+signature to avoid possible transmission.
+
+As soon as payment has been received and validated by our personnel,
+your items are officially yours.
+
+All delivered orders are considered sold.
+We do not process any returns, exchanges and refunds due to the
+nature of our products.
+
+As such, we expect to receive your payment as soon as we meet you,
+before we hand you your order.
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-column">
+
+            <h3>SHOP</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home}">Home</a>
+                    <a th:href="@{/home/all-products}">All Products</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-column policies">
+
+            <h3>POLICIES</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home/shipping-policy}">Shipping Policy</a>
+                    <a th:href="@{/home/returns-and-refunds}">Returns & Refunds</a>
+                </div>
+
+                <div>
+                    <a th:href="@{/home/terms-and-policies}">Terms & Policies</a>
+                    <a th:href="@{/home/privacy-policy}">Privacy Policies</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-logo">
+
+        <img th:src="@{/image/logo2.png}" alt="Footer Logo">
+
+    </div>
+
+</footer>
+
+</body>
+</html>

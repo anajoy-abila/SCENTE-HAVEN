@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Terms & Policies | Scenté Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/termsandpolicies.css}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <nav class="nav-left">
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/home/all-products}">All Products</a>
+        <a th:href="@{/home/promo-bundles}">Promo Bundles</a>
+    </nav>
+
+    <div class="nav-logo">
+        <img th:src="@{/image/logo2.png}" alt="Logo">
+    </div>
+
+    <div class="nav-icons">
+        <a th:src="@{/image/search.png}" alt="Search"></a>
+        <a th:src="@{/image/user.png}" alt="User"></a>
+        <a th:src="@{/image/cart.png}" alt="Cart"></a>
+    </div>
+
+</header>
+
+<!-- TERMS & POLICIES -->
+
+<section class="terms-section">
+
+    <h1 class="policy-title">
+        Terms & Policies
+    </h1>
+
+    <p class="terms-intro">
+        By accessing and purchasing from Scenté Haven, you agree to the following
+        terms and policies. Please read them carefully before using our products
+        and services.
+    </p>
+
+    <div class="terms-grid">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="terms-column">
+
+            <div class="terms-box">
+
+                <h2>General Terms</h2>
+
+                <p>
+                    Scenté Haven reserves the right to update,
+                    modify, or replace any part of these Terms
+                    & Policies at any time without prior notice.
+                    It is the customer’s responsibility to review
+                    this page periodically for changes.
+                    Continued use of our services constitutes
+                    acceptance of those changes.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Product Information</h2>
+
+                <p>
+                    We strive to ensure that all product
+                    descriptions, images, and pricing are
+                    accurate. However, slight variations in
+                    scent, color, or packaging may occur due to
+                    production batches and screen display
+                    differences. All fragrances are for external
+                    use only.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Orders & Payments</h2>
+
+                <p>
+                    All orders are subject to availability and
+                    confirmation of payment. We reserve the
+                    right to cancel or refuse any order at our
+                    discretion. Prices are listed in the applicable
+                    currency and may change without notice.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Shipping & Delivery</h2>
+
+                <p>
+                    Delivery times are estimates and may vary
+                    depending on location, courier delays, or
+                    unforeseen circumstances. Scenté Haven is
+                    not liable for delays once the order has
+                    been handed over to the shipping provider.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="terms-column">
+
+            <div class="terms-box">
+
+                <h2>Returns & Refunds</h2>
+
+                <p>
+                    Returns and refunds are governed by our
+                    Returns & Refunds Policy. Due to hygiene
+                    reasons, opened or used products are
+                    generally non-refundable unless defective.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Intellectual Property</h2>
+
+                <p>
+                    All content, including logos, product
+                    names, designs, and images, are the
+                    property of Scenté Haven and may not be
+                    used, reproduced, or distributed without
+                    written permission.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Limitation of Liability</h2>
+
+                <p>
+                    Scenté Haven shall not be held liable for
+                    any allergic reactions, misuse of
+                    products, or damages resulting from
+                    improper handling. Customers are
+                    encouraged to review ingredients and
+                    perform patch tests when necessary.
+                </p>
+
+            </div>
+
+            <div class="terms-box">
+
+                <h2>Privacy Policy</h2>
+
+                <p>
+                    We respect your privacy and are
+                    committed to protecting your personal
+                    information. Any data collected will be
+                    used solely for order processing,
+                    customer service, and improving our
+                    services. We do not sell or share your
+                    personal data with third parties, except
+                    as required to fulfill your order or by law.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONTACT -->
+
+    <div class="contact-box">
+
+        <h2>Contact Information:</h2>
+
+        <p>
+            For any questions regarding these Terms & Policies,<br>
+            please contact us at:
+            <span>scentehaven@gmail.com</span>
+        </p>
+
+    </div>
+
+    <!-- BOTTOM -->
+
+    <p class="terms-bottom">
+
+        By using our website and purchasing from Scenté Haven,
+        you acknowledge that you have read, understood,
+        and agreed to these Terms & Policies.
+
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-column">
+
+            <h3>SHOP</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home}">Home</a>
+                    <a th:href="@{/home/all-products}">All Products</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-column policies">
+
+            <h3>POLICIES</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home/shipping-policy}">Shipping Policy</a>
+                    <a th:href="@{/home/returns-and-refunds}">Returns & Refunds</a>
+                </div>
+
+                <div>
+                    <a th:href="@{/home/terms-and-policies}">Terms & Policies</a>
+                    <a th:href="@{/home/privacy-policy}">Privacy Policies</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-logo">
+
+        <img th:src="@{/image/logo2.png}" alt="Footer Logo">
+
+    </div>
+
+</footer>
+
+</body>
+</html>

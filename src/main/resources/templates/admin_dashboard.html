@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Dashboard | Scenté Haven</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script th:src="@{/js/modals.js}"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    font-family:'Poppins', sans-serif;
+    background:#f5f5f0;
+    color:#111;
+}
+
+/* NAVBAR */
+.navbar {
+    height:90px;
+    background:#fffec8;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 34px;
+}
+.nav-logo img { width:240px; height:auto; object-fit:contain; }
+.nav-title { color:#c46a00; font-size:20px; font-weight:700; letter-spacing:0.5px; }
+.nav-right a {
+    text-decoration:none;
+    color:#111;
+    font-weight:600;
+    font-size:14px;
+    transition:0.2s ease;
+}
+.nav-right a:hover { color:#8f862f; }
+
+/* LAYOUT */
+.admin-container {
+    max-width:1400px;
+    margin:40px auto;
+    padding:0 34px;
+}
+
+.admin-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+    gap:16px;
+}
+.admin-header h1 {
+    font-size:28px;
+    color:#111;
+    font-weight:700;
+}
+.admin-header p {
+    font-size:13px;
+    color:#888;
+    margin-top:4px;
+}
+
+/* TABS */
+.tabs {
+    display:flex;
+    gap:6px;
+    margin-bottom:24px;
+    border-bottom:1px solid #e8e4b8;
+    flex-wrap:wrap;
+}
+.tab-btn {
+    background:none;
+    border:none;
+    padding:12px 22px;
+    font-family:'Poppins', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    color:#888;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    transition:0.2s ease;
+}
+.tab-btn:hover { color:#c46a00; }
+.tab-btn.active {
+    color:#c46a00;
+    border-bottom-color:#c46a00;
+}
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* STATS */
+.stats-row {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:14px;
+    margin-bottom:24px;
+}
+.stat-card {
+    background:#fff;
+    border:1px solid #e8e4b8;
+    border-radius:6px;
+    padding:16px 18px;
+}
+.stat-card .stat-label {
+    font-size:12px;
+    color:#888;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:6px;
+}
+.stat-card .stat-value {
+    font-size:24px;
+    font-weight:700;
+    color:#c46a00;
+}
+
+/* INFO BANNER */
+.info-banner {
+    background:#fff8ef;
+    border:1px solid #f0d9b5;
+    border-left:4px solid #c46a00;
+    border-radius:4px;
+    padding:10px 16px;
+    font-size:12px;
+    color:#7a4800;
+    margin-bottom:16px;
+    line-height:1.6;
+}
+.info-banner strong { font-weight:700; }
+
+/* TOOLBAR */
+.toolbar {
+    display:flex;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+.toolbar input, .toolbar select {
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    padding:10px 14px;
+    border:1px solid #d4ce92;
+    border-radius:4px;
+    background:#fff;
+    color:#333;
+    outline:none;
+}
+.toolbar input { flex:1; min-width:220px; }
+.toolbar input:focus, .toolbar select:focus { border-color:#c46a00; }
+
+.btn {
+    border:none;
+    padding:10px 20px;
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    border-radius:4px;
+    cursor:pointer;
+    transition:0.2s ease;
+}
+.btn-primary { background:#c46a00; color:#fff; }
+.btn-primary:hover { background:#a35800; }
+.btn-secondary { background:#fff; color:#c46a00; border:1px solid #c46a00; }
+.btn-secondary:hover { background:#fff8ef; }
+.btn-danger { background:#fff; color:#b3261e; border:1px solid #b3261e; }
+.btn-danger:hover { background:#fde0e0; }
+.btn-sm { padding:6px 14px; font-size:12px; }
+
+/* TABLE */
+.table-wrap {
+    background:#fff;
+    border:1px solid #e8e4b8;
+    border-radius:6px;
+    overflow:hidden;
+}
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead { background:#fffef0; }
+th {
+    text-align:left;
+    padding:14px 16px;
+    font-weight:700;
+    color:#888;
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:0.5px;
+    border-bottom:1px solid #e8e4b8;
+}
+td {
+    padding:14px 16px;
+    border-bottom:1px solid #f0edcc;
+    vertical-align:middle;
+}
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#fffef8; }
+
+.cell-strong { font-weight:600; color:#111; }
+.cell-sub { color:#888; font-size:12px; }
+.cell-muted { color:#555; }
+.cell-amount { font-weight:700; color:#c46a00; }
+
+.status-badge {
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+}
+.status-PENDING     { background:#fff3cd; color:#a35800; }
+.status-CONFIRMED   { background:#d6ecff; color:#0b5fa3; }
+.status-PROCESSING  { background:#e0d6ff; color:#5b3aa3; }
+.status-SHIPPED     { background:#d6f5e3; color:#1a8a4e; }
+.status-DELIVERED   { background:#d4f0c4; color:#3f7d20; }
+.status-CANCELLED   { background:#fde0e0; color:#b3261e; }
+.status-ACTIVE      { background:#d4f0c4; color:#3f7d20; }
+.status-INACTIVE    { background:#fde0e0; color:#b3261e; }
+.status-IN_STOCK    { background:#d4f0c4; color:#3f7d20; }
+.status-LOW_STOCK   { background:#fff3cd; color:#a35800; }
+.status-OUT_OF_STOCK{ background:#fde0e0; color:#b3261e; }
+.status-ACTIVE-prod  { background:#d4f0c4; color:#3f7d20; }
+.status-INACTIVE-prod{ background:#fde0e0; color:#b3261e; }
+
+/* Stock change hint chip shown after status change */
+.stock-hint {
+    display:inline-block;
+    font-size:10px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-left:6px;
+    vertical-align:middle;
+}
+.stock-hint-restore { background:#d4f0c4; color:#3f7d20; }
+.stock-hint-none    { background:#f0edcc; color:#888; }
+
+.status-select {
+    font-family:'Poppins', sans-serif;
+    font-size:12px;
+    padding:6px 10px;
+    border:1px solid #d4ce92;
+    border-radius:4px;
+    background:#fff;
+    color:#333;
+    cursor:pointer;
+}
+.status-select:focus { border-color:#c46a00; outline:none; }
+
+.action-group { display:flex; gap:8px; }
+
+/* EXPANDED ITEMS ROW */
+.items-row td { background:#fffef8; padding:0; }
+.items-detail { padding:14px 16px 14px 40px; display:none; }
+.items-detail.show { display:block; }
+.items-detail .item-line {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#555;
+    padding:4px 0;
+}
+.items-detail .item-line strong { color:#111; }
+.items-detail .stock-note {
+    margin-top:8px;
+    padding:8px 12px;
+    background:#fff8ef;
+    border-left:3px solid #c46a00;
+    font-size:11px;
+    color:#7a4800;
+    border-radius:0 4px 4px 0;
+}
+
+/* EMPTY / LOADING */
+.table-empty, .table-loading {
+    text-align:center;
+    padding:60px 20px;
+    color:#aaa;
+    font-size:14px;
+}
+
+/* PAGINATION */
+.pagination {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+}
+.pagination button {
+    background:#fff;
+    border:1px solid #d4ce92;
+    color:#c46a00;
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:600;
+    border-radius:4px;
+    cursor:pointer;
+    font-family:'Poppins', sans-serif;
+    transition:0.2s ease;
+}
+.pagination button:disabled { color:#ccc; border-color:#eee; cursor:not-allowed; }
+.pagination button:not(:disabled):hover { background:#fff8ef; }
+.pagination span { font-size:13px; color:#888; }
+
+/* MODAL */
+.modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+}
+.modal-overlay.show { display:flex; }
+.modal {
+    background:#fff;
+    border-radius:8px;
+    width:100%;
+    max-width:520px;
+    max-height:88vh;
+    overflow-y:auto;
+    padding:28px;
+}
+.modal h2 {
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:18px;
+    color:#111;
+}
+.form-group { margin-bottom:14px; }
+.form-group label {
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:#888;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+    width:100%;
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    padding:10px 14px;
+    border:1px solid #d4ce92;
+    border-radius:4px;
+    background:#fff;
+    color:#333;
+    outline:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:#c46a00; }
+.form-group textarea { resize:vertical; min-height:70px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form-divider {
+    border:none;
+    border-top:1px solid #f0edcc;
+    margin:16px 0 12px;
+}
+.form-section-label {
+    font-size:11px;
+    font-weight:700;
+    color:#c46a00;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    margin-bottom:12px;
+}
+.modal-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+
+/* TOAST */
+.toast {
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:#333;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:500;
+    z-index:9999;
+    opacity:0;
+    transition:all 0.3s ease;
+}
+.toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+.toast.error { background:#b3261e; }
+
+/* AUDIT LOG */
+.audit-meta { font-size:12px; color:#888; }
+.audit-action {
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+}
+.audit-CREATE { background:#d4f0c4; color:#3f7d20; }
+.audit-UPDATE { background:#d6ecff; color:#0b5fa3; }
+.audit-DELETE { background:#fde0e0; color:#b3261e; }
+.audit-LOGIN  { background:#e0d6ff; color:#5b3aa3; }
+.audit-OTHER  { background:#f0edcc; color:#888; }
+
+/* PRODUCT IMAGE PREVIEW */
+.img-preview {
+    width:56px;
+    height:56px;
+    object-fit:cover;
+    border-radius:4px;
+    border:1px solid #e8e4b8;
+    margin-top:6px;
+    display:none;
+}
+.img-preview.show { display:block; }
+
+@media(max-width:768px){
+    .table-wrap { overflow-x:auto; }
+    table { min-width:800px; }
+    .form-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header class="navbar">
+    <div class="nav-logo">
+        <img th:src="@{/image/logo2.png}" alt="Scenté Haven Logo">
+    </div>
+    <div class="nav-title">ADMIN · DASHBOARD</div>
+    <div class="nav-right">
+        <a href="#" onclick="handleLogout(event)">Logout</a>
+    </div>
+</header>
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <div>
+            <h1 id="pageTitle">Orders</h1>
+            <p id="pageSubtitle">Review incoming orders and update their fulfillment status.</p>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="orders"    onclick="switchTab('orders')">Order Management</button>
+        <button class="tab-btn"        data-tab="inventory" onclick="switchTab('inventory')">Inventory Management</button>
+        <button class="tab-btn"        data-tab="customers" onclick="switchTab('customers')">Customer Management</button>
+        <button class="tab-btn"        data-tab="audit"     onclick="switchTab('audit')">Audit Logs</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ORDERS TAB                                                    -->
+    <!-- ============================================================ -->
+    <div class="tab-panel active" id="panel-orders">
+
+        <!-- Stock behaviour info banner -->
+        <div class="info-banner">
+            <strong>📦 Inventory Auto-Sync:</strong>
+            Stock is <strong>deducted automatically</strong> when an order is placed.
+            Setting an order to <strong>CANCELLED</strong> will <strong>restore</strong> the stock back to inventory.
+            No other status change affects stock.
+        </div>
+
+        <div class="stats-row" id="orderStatsRow">
+            <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="statTotal">—</div></div>
+            <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="statPending">—</div></div>
+            <div class="stat-card"><div class="stat-label">Processing</div><div class="stat-value" id="statProcessing">—</div></div>
+            <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value" id="statCompleted">—</div></div>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="orderSearchInput" placeholder="Search by Order # or customer email" oninput="filterAndRenderOrders()">
+            <select id="orderStatusFilter" onchange="filterAndRenderOrders()">
+                <option value="all">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="PROCESSING">Processing</option>
+                <option value="SHIPPED">Shipping</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+            <button class="btn btn-primary" onclick="loadOrders(currentOrderPage)">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                        <th>Items</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody">
+                    <tr><td colspan="8" class="table-loading">Loading orders…</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="orderPagination" style="display:none;">
+            <button id="orderPrevBtn" onclick="changeOrderPage(-1)">‹ Previous</button>
+            <span id="orderPageInfo">Page 1</span>
+            <button id="orderNextBtn" onclick="changeOrderPage(1)">Next ›</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- INVENTORY TAB                                                 -->
+    <!-- ============================================================ -->
+    <div class="tab-panel" id="panel-inventory">
+
+        <!-- Stock behaviour info banner -->
+        <div class="info-banner">
+            <strong>🔄 How stock changes:</strong>
+            Stock is <strong>deducted when a customer places an order</strong>.
+            It is <strong>restored if the order is cancelled</strong>.
+            Use <em>Update Stock</em> below for manual corrections (e.g. restocking from supplier).
+            Use <em>Add Product</em> to create a new product with initial stock.
+        </div>
+
+        <div class="stats-row" id="inventoryStatsRow">
+            <div class="stat-card"><div class="stat-label">Total Items</div><div class="stat-value" id="invStatTotal">—</div></div>
+            <div class="stat-card"><div class="stat-label">In Stock</div><div class="stat-value" id="invStatInStock">—</div></div>
+            <div class="stat-card"><div class="stat-label">Low Stock</div><div class="stat-value" id="invStatLow">—</div></div>
+            <div class="stat-card"><div class="stat-label">Out of Stock</div><div class="stat-value" id="invStatOut">—</div></div>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="invSearchInput" placeholder="Search by product name" oninput="filterAndRenderInventory()">
+            <select id="invStatusFilter" onchange="filterAndRenderInventory()">
+                <option value="all">All Stock Status</option>
+                <option value="IN_STOCK">In Stock</option>
+                <option value="LOW_STOCK">Low Stock</option>
+                <option value="OUT_OF_STOCK">Out of Stock</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadInventory()">Refresh</button>
+            <!-- ✅ NEW: Add Product button -->
+            <button class="btn btn-primary" onclick="openAddProductModal()">+ Add Product</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Stock Qty</th>
+                        <th>Low Stock Alert</th>
+                        <th>Status</th>
+                        <th>Stock Status</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryBody">
+                    <tr><td colspan="7" class="table-loading">Loading inventory…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CUSTOMERS TAB                                                 -->
+    <!-- ============================================================ -->
+    <div class="tab-panel" id="panel-customers">
+
+        <div class="stats-row" id="customerStatsRow">
+            <div class="stat-card"><div class="stat-label">Total Customers</div><div class="stat-value" id="custStatTotal">—</div></div>
+            <div class="stat-card"><div class="stat-label">Active</div><div class="stat-value" id="custStatActive">—</div></div>
+            <div class="stat-card"><div class="stat-label">Inactive</div><div class="stat-value" id="custStatInactive">—</div></div>
+            <div class="stat-card"><div class="stat-label">New (30 days)</div><div class="stat-value" id="custStatNew">—</div></div>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="custSearchInput" placeholder="Search by name or email" oninput="filterAndRenderCustomers()">
+            <select id="custStatusFilter" onchange="filterAndRenderCustomers()">
+                <option value="all">All Statuses</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadCustomers()">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customersBody">
+                    <tr><td colspan="6" class="table-loading">Loading customers…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AUDIT LOGS TAB                                                -->
+    <!-- ============================================================ -->
+    <div class="tab-panel" id="panel-audit">
+
+        <div class="toolbar">
+            <input type="text" id="auditSearchInput" placeholder="Search by user, entity, or details" oninput="filterAndRenderAudit()">
+            <select id="auditActionFilter" onchange="filterAndRenderAudit()">
+                <option value="all">All Actions</option>
+                <option value="CREATE">Create</option>
+                <option value="UPDATE">Update</option>
+                <option value="DELETE">Delete</option>
+                <option value="LOGIN">Login</option>
+                <option value="OTHER">Other</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadAuditLogs(currentAuditPage)">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="auditBody">
+                    <tr><td colspan="5" class="table-loading">Loading audit logs…</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="auditPagination" style="display:none;">
+            <button id="auditPrevBtn" onclick="changeAuditPage(-1)">‹ Previous</button>
+            <span id="auditPageInfo">Page 1</span>
+            <button id="auditNextBtn" onclick="changeAuditPage(1)">Next ›</button>
+        </div>
+    </div>
+
+</div><!-- /.admin-container -->
+
+
+<!-- ============================================================ -->
+<!-- MODAL: UPDATE STOCK                                           -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="itemModalOverlay">
+    <div class="modal">
+        <h2 id="itemModalTitle">Update Stock</h2>
+        <input type="hidden" id="itemProductId">
+        <div class="form-group">
+            <label>Product</label>
+            <input type="text" id="itemProductName" disabled>
+        </div>
+        <div class="form-group">
+            <label>New Stock Quantity</label>
+            <input type="number" id="itemStock" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+            <label>Reason (optional)</label>
+            <textarea id="itemReason" placeholder="e.g. Restock from supplier, inventory correction…"></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeItemModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveItem()">Save</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- MODAL: ADD PRODUCT (✅ NEW)                                   -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="addProductModalOverlay">
+    <div class="modal" style="max-width:560px;">
+        <h2>Add New Product</h2>
+
+        <div class="form-section-label">Product Details</div>
+
+        <div class="form-group">
+            <label>Product Name <span style="color:#b3261e;">*</span></label>
+            <input type="text" id="prodName" placeholder="e.g. Rose Oud Eau de Parfum">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea id="prodDescription" placeholder="Describe the product (optional)…"></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price (₱) <span style="color:#b3261e;">*</span></label>
+                <input type="number" id="prodPrice" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" id="prodSku" placeholder="e.g. ROSE-OUD-50ML">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Category <span style="color:#b3261e;">*</span></label>
+                <select id="prodCategory">
+                    <option value="">— Loading categories… —</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Weight (kg)</label>
+                <input type="number" id="prodWeight" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" id="prodImageFile" accept="image/png,image/jpeg,image/webp"
+                onchange="previewProductImage()"
+                style="padding:6px 0; border:none; background:none;">
+            <img id="prodImagePreview" class="img-preview" alt="Preview">
+        </div>
+
+        <hr class="form-divider">
+        <div class="form-section-label">Initial Stock</div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Initial Quantity <span style="color:#b3261e;">*</span></label>
+                <input type="number" id="prodInitStock" min="0" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Low Stock Alert Threshold</label>
+                <input type="number" id="prodLowStockAlert" min="0" placeholder="10">
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeAddProductModal()">Cancel</button>
+            <button class="btn btn-primary" id="saveProductBtn" onclick="saveNewProduct()">Add Product</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- MODAL: ADD/EDIT CUSTOMER                                      -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="customerModalOverlay">
+    <div class="modal">
+        <h2 id="customerModalTitle">Add Customer</h2>
+        <input type="hidden" id="custId">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="e.g. Juan Dela Cruz">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="custEmail" placeholder="e.g. juan@email.com">
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" id="custPhone" placeholder="e.g. 09xxxxxxxxx">
+        </div>
+        <div class="form-group">
+            <label>Address</label>
+            <textarea id="custAddress" placeholder="Delivery address"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Status</label>
+            <select id="custStatus">
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeCustomerModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveCustomer()">Save Customer</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- MODAL: CONFIRM DELETE                                         -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="confirmModalOverlay">
+    <div class="modal" style="max-width:400px;">
+        <h2 id="confirmModalTitle">Confirm Delete</h2>
+        <p id="confirmModalMessage" style="font-size:13px; color:#555; margin-bottom:10px;">
+            Are you sure you want to delete this record? This action cannot be undone.
+        </p>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+// ─── Auth ───────────────────────────────────────────────────────────────────
+const token = localStorage.getItem('scente_token');
+
+function getAuthHeaders() {
+    return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+    };
+}
+
+const PAGE_SIZE = 10;
+const PAGE_TITLES = {
+    orders:     { title: 'Orders',     subtitle: 'Review incoming orders and update their fulfillment status.' },
+    inventory:  { title: 'Inventory',  subtitle: 'Manage stock levels and product details.' },
+    customers:  { title: 'Customers',  subtitle: 'View and manage customer accounts and records.' },
+    audit:      { title: 'Audit Logs', subtitle: 'Track all activities performed on the admin side.' }
+};
+
+// Which statuses trigger a stock event (for UI hint only — actual logic is in backend)
+const STATUS_STOCK_HINT = {
+    CANCELLED: { label: '↩ Stock Restored', cls: 'stock-hint-restore' }
+};
+
+// ════════════════════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ════════════════════════════════════════════════════════════════════════════
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+    document.getElementById('pageTitle').textContent    = PAGE_TITLES[tab].title;
+    document.getElementById('pageSubtitle').textContent = PAGE_TITLES[tab].subtitle;
+
+    if (tab === 'orders'    && allOrders.length === 0)    loadOrders(0);
+    if (tab === 'inventory' && allItems.length === 0)     loadInventory();
+    if (tab === 'customers' && allCustomers.length === 0) loadCustomers();
+    if (tab === 'audit'     && allAuditLogs.length === 0) loadAuditLogs(0);
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+    if (!token) {
+        ['ordersBody','inventoryBody','customersBody','auditBody'].forEach(id => {
+            const colspan = id === 'ordersBody' ? 8 : (id === 'auditBody' ? 5 : (id === 'inventoryBody' ? 7 : 6));
+            document.getElementById(id).innerHTML =
+                `<tr><td colspan="${colspan}" class="table-empty">Please log in as an admin. <a href="/login">Go to Login</a></td></tr>`;
+        });
+        return;
+    }
+    loadOrders(0);
+});
+
+// ════════════════════════════════════════════════════════════════════════════
+// ORDER MANAGEMENT
+// ════════════════════════════════════════════════════════════════════════════
+let allOrders = [];
+let currentOrderPage  = 0;
+let totalOrderPages   = 0;
+const ORDER_STATUS_OPTIONS = ['PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED'];
+
+async function loadOrders(page) {
+    const tbody = document.getElementById('ordersBody');
+    tbody.innerHTML = `<tr><td colspan="8" class="table-loading">Loading orders…</td></tr>`;
+
+    try {
+        const res = await fetch(`/api/v1/orders?page=${page}&size=${PAGE_SIZE}`, {
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+            if (res.status === 403) throw new Error('Access denied — admin role required.');
+            throw new Error('Failed to load orders.');
+        }
+        const data = await res.json();
+        allOrders        = data.content  || [];
+        currentOrderPage = data.number   ?? page;
+        totalOrderPages  = data.totalPages ?? 1;
+
+        updateOrderStats(allOrders);
+        filterAndRenderOrders();
+        updateOrderPagination();
+    } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="8" class="table-empty">${err.message}</td></tr>`;
+        document.getElementById('orderPagination').style.display = 'none';
+    }
+}
+
+function updateOrderStats(orders) {
+    document.getElementById('statTotal').textContent      = orders.length;
+    document.getElementById('statPending').textContent    = orders.filter(o => o.status === 'PENDING').length;
+    document.getElementById('statProcessing').textContent = orders.filter(o => o.status === 'PROCESSING').length;
+    document.getElementById('statCompleted').textContent  = orders.filter(o => o.status === 'DELIVERED').length;
+}
+
+function filterAndRenderOrders() {
+    const q      = document.getElementById('orderSearchInput').value.toLowerCase();
+    const filter = document.getElementById('orderStatusFilter').value;
+
+    const filtered = allOrders.filter(order => {
+        const matchStatus = filter === 'all' || order.status === filter;
+        const matchSearch = !q
+            || (order.orderNumber   || '').toLowerCase().includes(q)
+            || (order.customerEmail || '').toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+    });
+    renderOrders(filtered);
+}
+
+function renderOrders(orders) {
+    const tbody = document.getElementById('ordersBody');
+    if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="table-empty">No orders match your filters.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = '';
+
+    orders.forEach(order => {
+        const date = order.orderedAt
+            ? new Date(order.orderedAt).toLocaleDateString('en-PH', { year:'numeric', month:'short', day:'numeric' })
+            : '—';
+
+        const statusOptions = ORDER_STATUS_OPTIONS.map(s =>
+            `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`
+        ).join('');
+
+        // ✅ Stock hint: show chip only on CANCELLED orders
+        const hint = STATUS_STOCK_HINT[order.status];
+        const hintHtml = hint
+            ? `<span class="stock-hint ${hint.cls}">${hint.label}</span>`
+            : '';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="cell-strong">${order.orderNumber}</td>
+            <td class="cell-sub">${date}</td>
+            <td class="cell-muted">${order.customerEmail || '—'}</td>
+            <td class="cell-amount">₱${Number(order.totalAmount || 0).toLocaleString('en-PH', {minimumFractionDigits:2})}</td>
+            <td>
+                <span class="status-badge status-${order.status}">${order.status}</span>
+                ${hintHtml}
+            </td>
+            <td>
+                <select class="status-select" onchange="updateOrderStatus(${order.id}, this.value)">
+                    ${statusOptions}
+                </select>
+            </td>
+            <td>
+                <button class="btn btn-secondary btn-sm" onclick="toggleItems(${order.id})">View</button>
+            </td>
+            <td>
+                <button class="btn btn-danger btn-sm" onclick="confirmDeleteOrder(${order.id}, '${order.orderNumber}')">Delete</button>
+            </td>
+        `;
+        tbody.appendChild(row);
+
+        // Expandable items row
+        const itemsRow = document.createElement('tr');
+        itemsRow.className = 'items-row';
+        itemsRow.id = `items-row-${order.id}`;
+
+        const itemLines = (order.items || []).map(item => `
+            <div class="item-line">
+                <span><strong>${item.productName}</strong> × ${item.quantity}</span>
+                <span>₱${Number(item.subtotal || 0).toLocaleString('en-PH', {minimumFractionDigits:2})}</span>
+            </div>
+        `).join('');
+
+        // ✅ Stock note inside expanded view
+        const stockNote = order.status === 'CANCELLED'
+            ? `<div class="stock-note">↩ Stock for these items has been <strong>restored</strong> to inventory because this order was cancelled.</div>`
+            : `<div class="stock-note">📦 Stock for these items was <strong>deducted</strong> from inventory when this order was placed.</div>`;
+
+        itemsRow.innerHTML = `
+            <td colspan="8">
+                <div class="items-detail" id="items-detail-${order.id}">
+                    ${itemLines || '<div class="item-line">No items.</div>'}
+                    ${stockNote}
+                </div>
+            </td>
+        `;
+        tbody.appendChild(itemsRow);
+    });
+}
+
+function toggleItems(orderId) {
+    document.getElementById(`items-detail-${orderId}`).classList.toggle('show');
+}
+
+async function updateOrderStatus(orderId, newStatus) {
+    try {
+        const res = await fetch(`/api/v1/orders/${orderId}/status`, {
+            method: 'PUT',
+            credentials: 'include',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ status: newStatus })
+        });
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Failed to update status.');
+        }
+        const updated = await res.json();
+        const idx = allOrders.findIndex(o => o.id === orderId);
+        if (idx !== -1) allOrders[idx] = updated;
+
+        updateOrderStats(allOrders);
+        filterAndRenderOrders();
+
+        // ✅ Toast message includes stock note when cancelled
+        const stockMsg = newStatus === 'CANCELLED'
+            ? ' — stock has been restored to inventory.'
+            : '';
+        showToast(`Order ${updated.orderNumber} updated to ${updated.status}${stockMsg}`);
+
+        // Reload inventory silently in background if currently viewing it
+        if (allItems.length > 0) loadInventory();
+
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, true);
+        filterAndRenderOrders();
+    }
+}
+
+function confirmDeleteOrder(orderId, orderNumber) {
+    openConfirmModal(
+        `Are you sure you want to delete order <strong>${orderNumber}</strong>? This action cannot be undone.`,
+        async () => {
+            try {
+                const res = await fetch(`/api/v1/orders/${orderId}`, {
+                    method: 'DELETE',
+                    credentials: 'include',
+                    headers: getAuthHeaders()
+                });
+                if (!res.ok) throw new Error('Failed to delete order.');
+                allOrders = allOrders.filter(o => o.id !== orderId);
+                updateOrderStats(allOrders);
+                filterAndRenderOrders();
+                showToast(`Order ${orderNumber} deleted.`);
+            } catch (err) {
+                console.error(err);
+                showToast(err.message, true);
+            }
+        }
+    );
+}
+
+function updateOrderPagination() {
+    const pagEl = document.getElementById('orderPagination');
+    if (totalOrderPages <= 1) { pagEl.style.display = 'none'; return; }
+    pagEl.style.display = 'flex';
+    document.getElementById('orderPageInfo').textContent  = `Page ${currentOrderPage + 1} of ${totalOrderPages}`;
+    document.getElementById('orderPrevBtn').disabled = currentOrderPage === 0;
+    document.getElementById('orderNextBtn').disabled = currentOrderPage >= totalOrderPages - 1;
+}
+
+function changeOrderPage(delta) {
+    const newPage = currentOrderPage + delta;
+    if (newPage < 0 || newPage >= totalOrderPages) return;
+    loadOrders(newPage);
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// INVENTORY MANAGEMENT
+// ════════════════════════════════════════════════════════════════════════════
+let allItems = [];
+
+function getStockStatus(item) {
+    if (item.quantity <= 0)  return 'OUT_OF_STOCK';
+    if (item.lowStock)       return 'LOW_STOCK';
+    return 'IN_STOCK';
+}
+function formatStockLabel(status) {
+    return status.replace(/_/g, ' ');
+}
+
+async function loadInventory() {
+    const tbody = document.getElementById('inventoryBody');
+    tbody.innerHTML = `<tr><td colspan="7" class="table-loading">Loading inventory…</td></tr>`;
+
+    try {
+        const res = await fetch(`/api/v1/inventory`, {
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+            if (res.status === 403) throw new Error('Access denied — admin role required.');
+            throw new Error('Failed to load inventory.');
+        }
+        allItems = await res.json();
+        updateInventoryStats(allItems);
+        filterAndRenderInventory();
+    } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="6" class="table-empty">${err.message}</td></tr>`;
+    }
+}
+
+function updateInventoryStats(items) {
+    document.getElementById('invStatTotal').textContent   = items.length;
+    document.getElementById('invStatInStock').textContent = items.filter(i => getStockStatus(i) === 'IN_STOCK').length;
+    document.getElementById('invStatLow').textContent     = items.filter(i => getStockStatus(i) === 'LOW_STOCK').length;
+    document.getElementById('invStatOut').textContent     = items.filter(i => getStockStatus(i) === 'OUT_OF_STOCK').length;
+}
+
+function filterAndRenderInventory() {
+    const q      = document.getElementById('invSearchInput').value.toLowerCase();
+    const filter = document.getElementById('invStatusFilter').value;
+
+    const filtered = allItems.filter(item => {
+        const stockStatus = getStockStatus(item);
+        const matchStatus = filter === 'all' || stockStatus === filter;
+        const matchSearch = !q || (item.productName || '').toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+    });
+    renderInventory(filtered);
+}
+
+function renderInventory(items) {
+    const tbody = document.getElementById('inventoryBody');
+    if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="table-empty">No items match your filters.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = '';
+
+    items.forEach(item => {
+        const stockStatus = getStockStatus(item);
+        const activeStatus = item.active ? 'ACTIVE' : 'INACTIVE';
+        const lastUpdated = item.lastUpdated
+            ? new Date(item.lastUpdated).toLocaleDateString('en-PH',
+                { year:'numeric', month:'short', day:'numeric' })
+            : '—';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="cell-strong">${item.productName || '—'}</td>
+            <td class="cell-muted">${item.quantity ?? 0}</td>
+            <td class="cell-sub">${item.lowStockAlert ?? '—'}</td>
+            <td>
+                <span class="status-badge status-${activeStatus}-prod">${activeStatus}</span>
+            </td>
+            <td>
+                <span class="status-badge status-${stockStatus}">${formatStockLabel(stockStatus)}</span>
+            </td>
+            <td class="cell-sub">${lastUpdated}</td>
+            <td>
+                <div class="action-group">
+                    <button class="btn btn-secondary btn-sm"
+                        onclick='openItemModal(${JSON.stringify(item).replace(/'/g,"&#39;")})'>
+                        Update Stock
+                    </button>
+                    <button class="btn btn-secondary btn-sm"
+                        onclick="toggleProductStatus(${item.productId}, '${(item.productName || '').replace(/'/g,"\\'")}')">
+                        ${item.active ? 'Deactivate' : 'Activate'}
+                    </button>
+                    <button class="btn btn-danger btn-sm"
+                        onclick="confirmDeleteProduct(${item.productId}, '${(item.productName || '').replace(/'/g,"\\'")}')">
+                        Delete
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+// ─── Stock Update Modal ──────────────────────────────────────────────────────
+function openItemModal(item) {
+    document.getElementById('itemProductId').value   = item.productId;
+    document.getElementById('itemProductName').value = item.productName || '';
+    document.getElementById('itemStock').value       = item.quantity;
+    document.getElementById('itemReason').value      = '';
+    document.getElementById('itemModalOverlay').classList.add('show');
+}
+function closeItemModal() {
+    document.getElementById('itemModalOverlay').classList.remove('show');
+}
+
+async function saveItem() {
+    const productId = document.getElementById('itemProductId').value;
+    const quantity  = parseInt(document.getElementById('itemStock').value);
+    const reason    = document.getElementById('itemReason').value.trim();
+
+    if (isNaN(quantity) || quantity < 0) {
+        showToast('Please enter a valid stock quantity.', true);
+        return;
+    }
+
+    try {
+        const res = await fetch(`/api/v1/inventory/${productId}`, {
+            method: 'PUT',
+            credentials: 'include',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ quantity, reason: reason || null })
+        });
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Failed to update stock.');
+        }
+        closeItemModal();
+        showToast('Stock updated successfully.');
+        loadInventory();
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, true);
+    }
+}
+
+
+// ─── Delete Product ─────────────────────────────────────────────────────────────
+function confirmDeleteProduct(productId, productName) {
+    openConfirmModal(
+        `Are you sure you want to delete <strong>${productName}</strong>? This will permanently remove the product and its inventory record. This action cannot be undone.`,
+        async () => {
+            try {
+                const res = await fetch(`/api/v1/products/${productId}`, {
+                    method: 'DELETE',
+                    credentials: 'include',
+                    headers: getAuthHeaders()
+                });
+                if (!res.ok) throw new Error('Failed to delete product.');
+
+                allItems = allItems.filter(i => i.productId !== productId);
+                updateInventoryStats(allItems);
+                filterAndRenderInventory();
+                showToast(`"${productName}" has been deleted.`);
+            } catch (err) {
+                console.error(err);
+                showToast(err.message, true);
+            }
+        }
+    );
+}
+
+async function toggleProductStatus(productId, productName) {
+    try {
+        const res = await fetch(`/api/v1/products/${productId}/status`, {
+            method: 'PATCH',
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Failed to toggle product status.');
+        }
+        const updated = await res.json();
+        const newStatus = updated.active ? 'ACTIVE' : 'INACTIVE';
+
+        // Update the item in allItems so re-render reflects the change
+        const idx = allItems.findIndex(i => i.productId === productId);
+        if (idx !== -1) allItems[idx].active = updated.active;
+
+        updateInventoryStats(allItems);
+        filterAndRenderInventory();
+        showToast(`"${productName}" is now ${newStatus}.`);
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, true);
+    }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ADD PRODUCT MODAL (✅ NEW)
+// ════════════════════════════════════════════════════════════════════════════
+let allCategories = [];
+
+async function loadCategories() {
+    const select = document.getElementById('prodCategory');
+    select.innerHTML = '<option value="">— Loading… —</option>';
+
+    try {
+        const res = await fetch('/api/v1/categories', {
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) throw new Error('Could not load categories.');
+        allCategories = await res.json();
+
+        select.innerHTML = '<option value="">— Select a category —</option>';
+        allCategories.forEach(cat => {
+            const opt = document.createElement('option');
+            opt.value       = cat.id;
+            opt.textContent = cat.name;
+            select.appendChild(opt);
+        });
+    } catch (err) {
+        console.error(err);
+        select.innerHTML = '<option value="">— Failed to load —</option>';
+        showToast('Could not load categories.', true);
+    }
+}
+
+function openAddProductModal() {
+    ['prodName','prodDescription','prodSku','prodPrice',
+     'prodWeight','prodInitStock','prodLowStockAlert']
+        .forEach(id => { document.getElementById(id).value = ''; });
+
+    document.getElementById('prodImageFile').value = '';
+    document.getElementById('prodImagePreview').classList.remove('show');
+    document.getElementById('prodCategory').value = '';
+
+    loadCategories();
+    document.getElementById('addProductModalOverlay').classList.add('show');
+}
+
+function closeAddProductModal() {
+    document.getElementById('addProductModalOverlay').classList.remove('show');
+}
+
+function previewProductImage() {
+    const file    = document.getElementById('prodImageFile').files[0];
+    const preview = document.getElementById('prodImagePreview');
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.add('show');
+    } else {
+        preview.classList.remove('show');
+    }
+}
+
+async function saveNewProduct() {
+    const name       = document.getElementById('prodName').value.trim();
+    const priceRaw   = document.getElementById('prodPrice').value.trim();
+    const categoryId = document.getElementById('prodCategory').value;
+    const initStock  = parseInt(document.getElementById('prodInitStock').value);
+    const lowAlert   = parseInt(document.getElementById('prodLowStockAlert').value) || 10;
+    const imageFile  = document.getElementById('prodImageFile').files[0];
+
+    if (!name) { showToast('Product name is required.', true); return; }
+    if (!priceRaw || isNaN(parseFloat(priceRaw)) || parseFloat(priceRaw) < 0) {
+        showToast('Please enter a valid price.', true); return; }
+    if (!categoryId) { showToast('Please select a category.', true); return; }
+    if (isNaN(initStock) || initStock < 0) {
+        showToast('Please enter a valid initial stock quantity.', true); return; }
+
+    const formData = new FormData();
+    formData.append('name',          name);
+    formData.append('description',   document.getElementById('prodDescription').value.trim());
+    formData.append('price',         parseFloat(priceRaw));
+    formData.append('sku',           document.getElementById('prodSku').value.trim());
+    formData.append('categoryId',    parseInt(categoryId));
+    formData.append('weightKg',      parseFloat(document.getElementById('prodWeight').value) || 0);
+    formData.append('initialStock',  initStock);
+    formData.append('lowStockAlert', lowAlert);
+    formData.append('isActive',      true);
+    if (imageFile) formData.append('image', imageFile);
+
+    const saveBtn = document.getElementById('saveProductBtn');
+    saveBtn.disabled    = true;
+    saveBtn.textContent = 'Saving…';
+
+    try {
+        const res = await fetch('/api/v1/products/create', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Authorization': `Bearer ${token}` },
+            // ⚠️ No Content-Type header — browser handles multipart boundary
+            body: formData
+        });
+
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Failed to create product.');
+        }
+
+        showToast(`Product "${name}" added with ${initStock} units in stock.`);
+        closeAddProductModal();
+        loadInventory();
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, true);
+    } finally {
+        saveBtn.disabled    = false;
+        saveBtn.textContent = 'Add Product';
+    }
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// CUSTOMER MANAGEMENT
+// ════════════════════════════════════════════════════════════════════════════
+let allCustomers = [];
+
+async function loadCustomers() {
+    const tbody = document.getElementById('customersBody');
+    tbody.innerHTML = `<tr><td colspan="6" class="table-loading">Loading customers…</td></tr>`;
+
+    try {
+        const res = await fetch(`/api/v1/user/`, {
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+            if (res.status === 403) throw new Error('Access denied — admin role required.');
+            throw new Error('Failed to load customers.');
+        }
+        const users = await res.json();
+        allCustomers = users.filter(u => u.role === 'CUSTOMER');
+        updateCustomerStats(allCustomers);
+        filterAndRenderCustomers();
+    } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="6" class="table-empty">${err.message}</td></tr>`;
+    }
+}
+
+function updateCustomerStats(customers) {
+    document.getElementById('custStatTotal').textContent    = customers.length;
+    document.getElementById('custStatActive').textContent   = customers.filter(c => c.active !== false).length;
+    document.getElementById('custStatInactive').textContent = customers.filter(c => c.active === false).length;
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    document.getElementById('custStatNew').textContent = customers.filter(c =>
+        c.createdAt && new Date(c.createdAt) >= thirtyDaysAgo
+    ).length;
+}
+
+function filterAndRenderCustomers() {
+    const q      = document.getElementById('custSearchInput').value.toLowerCase();
+    const filter = document.getElementById('custStatusFilter').value;
+
+    const filtered = allCustomers.filter(cust => {
+        const status = cust.active === false ? 'INACTIVE' : 'ACTIVE';
+        const matchStatus = filter === 'all' || status === filter;
+        const matchSearch = !q
+            || ((cust.profile?.firstName || '') + ' ' + (cust.profile?.lastName || '')).toLowerCase().includes(q)
+            || (cust.email || '').toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+    });
+    renderCustomers(filtered);
+}
+
+function renderCustomers(customers) {
+    const tbody = document.getElementById('customersBody');
+    if (customers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="table-empty">No customers match your filters.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = '';
+
+    customers.forEach(cust => {
+        const joined   = cust.createdAt
+            ? new Date(cust.createdAt).toLocaleDateString('en-PH', { year:'numeric', month:'short', day:'numeric' })
+            : '—';
+        const status   = cust.active === false ? 'INACTIVE' : 'ACTIVE';
+        const fullName = (cust.profile?.firstName || '') + ' ' + (cust.profile?.lastName || '');
+        const phone    = cust.profile?.phone || '—';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="cell-strong">${fullName.trim() || '—'}</td>
+            <td class="cell-muted">${cust.email || '—'}</td>
+            <td class="cell-muted">${phone}</td>
+            <td class="cell-sub">${joined}</td>
+            <td><span class="status-badge status-${status}">${status}</span></td>
+            <td>
+                <div class="action-group">
+                    <button class="btn btn-secondary btn-sm" onclick='openCustomerModal(${JSON.stringify(cust).replace(/'/g,"&#39;")})'>Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="confirmDeleteCustomer(${cust.id}, '${fullName.trim().replace(/'/g,"\\'")}')">Delete</button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function openCustomerModal(cust) {
+    document.getElementById('customerModalTitle').textContent = cust ? 'Edit Customer' : 'Add Customer';
+    document.getElementById('custId').value      = cust ? cust.id : '';
+    document.getElementById('custName').value    = cust ? (cust.name || cust.fullName || '') : '';
+    document.getElementById('custEmail').value   = cust ? (cust.email || '') : '';
+    document.getElementById('custPhone').value   = cust ? (cust.phone || cust.phoneNumber || '') : '';
+    document.getElementById('custAddress').value = cust ? (cust.address || '') : '';
+    document.getElementById('custStatus').value  = cust && cust.enabled === false ? 'INACTIVE' : 'ACTIVE';
+    document.getElementById('customerModalOverlay').classList.add('show');
+}
+function closeCustomerModal() {
+    document.getElementById('customerModalOverlay').classList.remove('show');
+}
+
+async function saveCustomer() {
+    const id = document.getElementById('custId').value;
+    const payload = {
+        name:    document.getElementById('custName').value.trim(),
+        email:   document.getElementById('custEmail').value.trim(),
+        phone:   document.getElementById('custPhone').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        enabled: document.getElementById('custStatus').value === 'ACTIVE',
+        role:    'CUSTOMER'
+    };
+    if (!payload.name || !payload.email) {
+        showToast('Name and email are required.', true); return;
+    }
+    try {
+        const res = await fetch(id ? `/api/v1/user/${id}` : `/api/v1/user`, {
+            method: id ? 'PUT' : 'POST',
+            credentials: 'include',
+            headers: getAuthHeaders(),
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText || 'Failed to save customer.');
+        }
+        closeCustomerModal();
+        showToast(id ? 'Customer updated successfully.' : 'Customer added successfully.');
+        loadCustomers();
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, true);
+    }
+}
+
+function confirmDeleteCustomer(custId, custName) {
+    openConfirmModal(
+        `Are you sure you want to delete <strong>${custName}</strong>'s record? This action cannot be undone.`,
+        async () => {
+            try {
+                const res = await fetch(`/api/v1/user/${custId}`, {
+                    method: 'DELETE',
+                    credentials: 'include',
+                    headers: getAuthHeaders()
+                });
+                if (!res.ok) throw new Error('Failed to delete customer.');
+                showToast(`${custName} deleted.`);
+                loadCustomers();
+            } catch (err) {
+                console.error(err);
+                showToast(err.message, true);
+            }
+        }
+    );
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// AUDIT LOGS
+// ════════════════════════════════════════════════════════════════════════════
+let allAuditLogs    = [];
+let currentAuditPage = 0;
+let totalAuditPages  = 0;
+
+function getAuditActionClass(action) {
+    if (!action) return 'OTHER';
+    const a = action.toUpperCase();
+    if (a.includes('CREATE') || a.includes('ADD'))    return 'CREATE';
+    if (a.includes('UPDATE') || a.includes('EDIT'))   return 'UPDATE';
+    if (a.includes('DELETE') || a.includes('REMOVE')) return 'DELETE';
+    if (a.includes('LOGIN'))                           return 'LOGIN';
+    return 'OTHER';
+}
+
+async function loadAuditLogs(page) {
+    const tbody = document.getElementById('auditBody');
+    tbody.innerHTML = `<tr><td colspan="5" class="table-loading">Loading audit logs…</td></tr>`;
+
+    try {
+        const res = await fetch(`/api/v1/audit-logs?page=${page}&size=${PAGE_SIZE}`, {
+            credentials: 'include',
+            headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+            if (res.status === 403) throw new Error('Access denied — admin role required.');
+            throw new Error('Failed to load audit logs.');
+        }
+        const data = await res.json();
+        allAuditLogs     = data.content    || [];
+        currentAuditPage = data.number     ?? page;
+        totalAuditPages  = data.totalPages ?? 1;
+        filterAndRenderAudit();
+        updateAuditPagination();
+    } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="5" class="table-empty">${err.message}</td></tr>`;
+        document.getElementById('auditPagination').style.display = 'none';
+    }
+}
+
+function filterAndRenderAudit() {
+    const q      = document.getElementById('auditSearchInput').value.toLowerCase();
+    const filter = document.getElementById('auditActionFilter').value;
+
+    const filtered = allAuditLogs.filter(log => {
+        const actionClass = getAuditActionClass(log.action);
+        const matchAction = filter === 'all' || actionClass === filter;
+        const matchSearch = !q
+            || (log.performedByEmail || '').toLowerCase().includes(q)
+            || (log.entityType       || '').toLowerCase().includes(q)
+            || (log.description      || '').toLowerCase().includes(q);
+        return matchAction && matchSearch;
+    });
+    renderAuditLogs(filtered);
+}
+
+function renderAuditLogs(logs) {
+    const tbody = document.getElementById('auditBody');
+    if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="table-empty">No audit logs match your filters.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = '';
+
+    logs.forEach(log => {
+        const timestamp = log.performedAt
+            ? new Date(log.performedAt).toLocaleString('en-PH', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })
+            : '—';
+        const actionClass = getAuditActionClass(log.action);
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="cell-sub">${timestamp}</td>
+            <td class="cell-strong">${log.performedByEmail || 'System'}</td>
+            <td><span class="audit-action audit-${actionClass}">${log.action || '—'}</span></td>
+            <td class="cell-muted">${log.entityType || '—'}${log.entityId ? ' #' + log.entityId : ''}</td>
+            <td class="audit-meta">${log.description || '—'}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function updateAuditPagination() {
+    const pagEl = document.getElementById('auditPagination');
+    if (totalAuditPages <= 1) { pagEl.style.display = 'none'; return; }
+    pagEl.style.display = 'flex';
+    document.getElementById('auditPageInfo').textContent  = `Page ${currentAuditPage + 1} of ${totalAuditPages}`;
+    document.getElementById('auditPrevBtn').disabled = currentAuditPage === 0;
+    document.getElementById('auditNextBtn').disabled = currentAuditPage >= totalAuditPages - 1;
+}
+
+function changeAuditPage(delta) {
+    const newPage = currentAuditPage + delta;
+    if (newPage < 0 || newPage >= totalAuditPages) return;
+    loadAuditLogs(newPage);
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// SHARED: CONFIRM MODAL
+// ════════════════════════════════════════════════════════════════════════════
+function confirmDeleteOrder(orderId, orderNumber) {
+    SHModal.open({
+        icon: '🗑️',
+        title: 'Delete this order?',
+        msg: `Order ${orderNumber} will be permanently deleted. This action cannot be undone.`,
+        actions: [
+            { label: 'Cancel', cls: 'sh-secondary' },
+            {
+                label: 'Delete order',
+                cls: 'sh-danger',
+                fn: async function () {
+                    try {
+                        const res = await fetch(`/api/v1/orders/${orderId}`, {
+                            method: 'DELETE',
+                            credentials: 'include',
+                            headers: getAuthHeaders()
+                        });
+                        if (!res.ok) throw new Error('Failed to delete order.');
+                        allOrders = allOrders.filter(o => o.id !== orderId);
+                        updateOrderStats(allOrders);
+                        filterAndRenderOrders();
+                        showToast(`Order ${orderNumber} deleted.`);
+                    } catch (err) {
+                        console.error(err);
+                        showToast(err.message, true);
+                    }
+                }
+            }
+        ]
+    });
+}
+
+function confirmDeleteProduct(productId, productName) {
+    SHModal.open({
+        icon: '🗑️',
+        title: 'Delete this product?',
+        msg: `"${productName}" and its inventory record will be permanently removed. This action cannot be undone.`,
+        actions: [
+            { label: 'Cancel', cls: 'sh-secondary' },
+            {
+                label: 'Delete product',
+                cls: 'sh-danger',
+                fn: async function () {
+                    try {
+                        const res = await fetch(`/api/v1/products/${productId}`, {
+                            method: 'DELETE',
+                            credentials: 'include',
+                            headers: getAuthHeaders()
+                        });
+                        if (!res.ok) throw new Error('Failed to delete product.');
+                        allItems = allItems.filter(i => i.productId !== productId);
+                        updateInventoryStats(allItems);
+                        filterAndRenderInventory();
+                        showToast(`"${productName}" has been deleted.`);
+                    } catch (err) {
+                        console.error(err);
+                        showToast(err.message, true);
+                    }
+                }
+            }
+        ]
+    });
+}
+
+function confirmDeleteCustomer(custId, custName) {
+    SHModal.open({
+        icon: '🗑️',
+        title: 'Delete this customer?',
+        msg: `${custName}'s record will be permanently deleted. This action cannot be undone.`,
+        actions: [
+            { label: 'Cancel', cls: 'sh-secondary' },
+            {
+                label: 'Delete customer',
+                cls: 'sh-danger',
+                fn: async function () {
+                    try {
+                        const res = await fetch(`/api/v1/user/${custId}`, {
+                            method: 'DELETE',
+                            credentials: 'include',
+                            headers: getAuthHeaders()
+                        });
+                        if (!res.ok) throw new Error('Failed to delete customer.');
+                        showToast(`${custName} deleted.`);
+                        loadCustomers();
+                    } catch (err) {
+                        console.error(err);
+                        showToast(err.message, true);
+                    }
+                }
+            }
+        ]
+    });
+}
+// ════════════════════════════════════════════════════════════════════════════
+// SHARED: TOAST
+// ════════════════════════════════════════════════════════════════════════════
+function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.toggle('error', isError);
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// LOGOUT
+// ════════════════════════════════════════════════════════════════════════════
+function handleLogout(event) {
+    event.preventDefault();
+    SHModal.open({
+        icon: '👋',
+        title: 'Log out?',
+        msg: "You'll be signed out of the Scenté Haven Admin Dashboard.",
+        actions: [
+            { label: 'Stay logged in', cls: 'sh-secondary' },
+            {
+                label: 'Log out',
+                cls: 'sh-danger',
+                fn: function () {
+                    localStorage.removeItem('scente_token');
+                    window.location.href = 'login';
+                }
+            }
+        ]
+    });
+}
+</script>
+
+</body>
+</html>

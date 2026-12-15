@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenté Haven Sign Up</title>
+<link rel="stylesheet" th:href="@{/css/signup.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="top">
+        <div class="small-logo">
+            <!-- ✅ CHANGED: Thymeleaf image path -->
+            <img th:src="@{/image/logo2.png}" alt="logo" class="top-logo">
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- LEFT -->
+        <div class="left">
+            <!-- ✅ CHANGED: Thymeleaf image path -->
+            <img th:src="@{/image/logo1.png}" alt="logo" class="main-logo">
+        </div>
+
+        <!-- SIGNUP CARD -->
+        <div class="signup-card">
+
+            <h1>SIGN UP</h1>
+
+            <!-- ✅ NEW — error and success message boxes -->
+            <div class="error-message"   id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="signupForm">
+
+                <!-- ✅ CHANGED: Username → First Name (matches your API) -->
+                <label>First Name</label>
+                <input type="text" id="firstName"
+                       placeholder="Enter your first name">
+
+                <!-- ✅ NEW: Last Name field (your API requires it) -->
+                <label>Last Name</label>
+                <input type="text" id="lastName"
+                       placeholder="Enter your last name">
+
+                <!-- ✅ CHANGED: Email field (your API uses email, not username) -->
+                <label>Email</label>
+                <input type="email" id="signupEmail"
+                       placeholder="Enter your email">
+
+                <!-- ✅ KEPT: Phone Number -->
+                <label>Phone Number</label>
+                <input type="text" id="signupPhone"
+                       placeholder="e.g. 09171234567">
+
+                <label>Password</label>
+                <div class="password-box">
+                    <input type="password" id="signupPassword"
+                           placeholder="At least 8 characters">
+                    <img
+                        th:src="@{/image/eye-open.png}"
+                        class="toggle-password"
+                        id="signupEyeIcon"
+                        onclick="toggleSignupPassword()"
+                        alt="eye icon">
+                </div>
+
+                <!-- ✅ NEW — password hint -->
+                <p class="password-hint">
+                    Minimum 8 characters
+                </p>
+
+                <!-- ✅ ADDED id="signupBtn" to control loading state -->
+                <button type="submit" id="signupBtn">
+                    SIGN UP
+                </button>
+
+            </form>
+
+            <!-- LOGIN LINK -->
+            <div class="login-link">
+                Already have an account?<br>
+                <!-- ✅ CHANGED: Thymeleaf link -->
+                <a th:href="@{/login}">Log in</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="bottom-space"></div>
+
+</div>
+
+<script th:src="@{/js/signup.js}"></script>
+
+</body>
+</html>

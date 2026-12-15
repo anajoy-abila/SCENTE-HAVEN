@@ -1,0 +1,282 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f5f5f5;
+    color:#111;
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:120px;
+    background:#fffec8;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 34px;
+}
+
+.nav-left{
+    display:flex;
+    gap:40px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.nav-left a{
+    text-decoration:none;
+    color:#111;
+}
+
+.nav-logo img{
+    width:350px;
+    object-fit:contain;
+}
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.nav-icons img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    cursor:pointer;
+}
+
+/* TERMS & POLICIES */
+
+.terms-section{
+    background:#ffffff;
+    padding:55px 90px 90px;
+    text-align:center;
+}
+
+.policy-title{
+    color:#c46a00;
+    font-family:'Times New Roman', serif;
+    font-size:62px;
+    font-weight:400;
+    margin-bottom:35px;
+}
+
+.terms-intro{
+    max-width:1250px;
+    margin:0 auto 55px;
+    font-family:'Poppins', sans-serif;
+    font-size:24px;
+    line-height:45px;
+    letter-spacing:2px;
+    color:#222;
+}
+
+.terms-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:120px;
+    max-width:1500px;
+    margin:auto;
+    align-items:start;
+}
+
+.terms-column{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:35px;
+}
+
+.terms-box{
+    min-height:290px;
+}
+
+.terms-box h2{
+    color:#c46a00;
+    font-family:'Times New Roman', serif;
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.terms-box p{
+    font-family:'Poppins', sans-serif;
+    font-size:18px;
+    line-height:36px;
+    letter-spacing:1.2px;
+    color:#222;
+}
+
+.contact-box{
+    margin-top:55px;
+}
+
+.contact-box h2{
+    color:#c46a00;
+    font-family:'Times New Roman', serif;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.contact-box p{
+    font-family:'Poppins', sans-serif;
+    font-size:18px;
+    line-height:34px;
+}
+
+.contact-box span{
+    font-weight:600;
+    text-decoration:underline;
+}
+
+.terms-bottom{
+    margin-top:55px;
+    font-family:'Poppins', sans-serif;
+    font-size:20px;
+    line-height:38px;
+    letter-spacing:1px;
+    color:#222;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#f6f3c9;
+    padding:40px 90px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:90px;
+}
+
+.footer-left{
+    display:flex;
+    align-items:flex-start;
+    gap:150px;
+}
+
+.footer-column{
+    text-align:center;
+}
+
+.footer-column h3{
+    color:#c46a00;
+    font-family:'Times New Roman', serif;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:70px;
+}
+
+.footer-links div{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.footer a{
+    text-decoration:none;
+    color:#111;
+    font-size:18px;
+    text-align:center;
+}
+
+.footer-column.policies{
+    width:430px;
+}
+
+.footer-logo img{
+    width:470px;
+    object-fit:contain;
+    display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .navbar{
+        padding:18px;
+        height:auto;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-left{
+        gap:18px;
+        font-size:11px;
+    }
+
+    .nav-logo img{
+        width:220px;
+    }
+
+    .nav-icons img{
+        width:45px;
+        height:45px;
+    }
+
+    .terms-section{
+        padding:50px 30px 70px;
+    }
+
+    .policy-title{
+        font-size:40px;
+    }
+
+    .terms-intro{
+        font-size:18px;
+        line-height:34px;
+    }
+
+    .terms-grid{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .terms-box{
+        min-height:auto;
+    }
+
+    .terms-box p{
+        font-size:16px;
+        line-height:30px;
+    }
+
+    .footer{
+        flex-direction:column;
+        gap:50px;
+        padding:50px 35px;
+    }
+
+    .footer-left{
+        flex-direction:column;
+        gap:50px;
+    }
+
+    .footer-links{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .footer-column.policies{
+        width:auto;
+    }
+
+    .footer-logo img{
+        width:250px;
+    }
+
+}

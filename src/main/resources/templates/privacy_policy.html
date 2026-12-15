@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Privacy Policy | Scenté Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/privacypolicy.css}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <nav class="nav-left">
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/home/all-products}">All Products</a>
+        <a th:href="@{/home/promo-bundles}">Promo Bundles</a>
+    </nav>
+
+    <div class="nav-logo">
+        <img th:src="@{/image/logo2.png}" alt="Logo">
+    </div>
+
+    <div class="nav-icons">
+        <a th:src="@{/image/search.png}" alt="Search"></a>
+        <a th:src="@{/image/user.png}" alt="User"></a>
+        <a th:src="@{/image/cart.png}" alt="Cart"></a>
+    </div>
+
+</header>
+
+<!-- PRIVACY POLICY -->
+
+<section class="policy-section">
+
+    <h1 class="policy-title">
+        Privacy Policy
+    </h1>
+
+    <div class="policy-text">
+
+        Scenté Haven is committed to protecting your privacy by ensuring
+        that all personal information collected, including your name,
+        contact details, shipping address, and payment information, is
+        handled securely and used solely for order processing, customer
+        support, and improving your shopping experience.
+
+        We do not sell or share your data with third parties, except with
+        trusted service providers such as payment processors and delivery
+        partners necessary to fulfill your orders.
+
+        Appropriate security measures are in place to safeguard your
+        information, and you have the right to access, update, or request
+        deletion of your personal data at any time.
+
+        By using our services, you agree to the collection and use of your
+        information as outlined in this policy.
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <div class="footer-column">
+
+            <h3>SHOP</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home}">Home</a>
+                    <a th:href="@{/home/all-products}">All Products</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-column policies">
+
+            <h3>POLICIES</h3>
+
+            <div class="footer-links">
+
+                <div>
+                    <a th:href="@{/home/shipping-policy}">Shipping Policy</a>
+                    <a th:href="@{/home/returns-and-refunds}">Returns & Refunds</a>
+                </div>
+
+                <div>
+                    <a th:href="@{/home/terms-and-policies}">Terms & Policies</a>
+                    <a th:href="@{/home/privacy-policy}">Privacy Policies</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-logo">
+
+        <img th:src="@{/image/logo2.png}" alt="Footer Logo">
+
+    </div>
+
+</footer>
+
+</body>
+</html>

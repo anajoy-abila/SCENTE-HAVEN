@@ -1,0 +1,402 @@
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#fff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    height:120px;
+    background: #fffec8; 
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 34px;
+}
+
+.nav-left{
+    display:flex;
+    gap:40px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.nav-left a{
+    text-decoration:none;
+    color:#111;
+    transition:0.3s ease;
+}
+
+.nav-left a:hover{
+    color:#8f862f;
+}
+
+/* LOGO */
+
+.nav-logo img{
+    width:350px;
+    height:auto;
+    object-fit:contain;
+}
+
+/* ICONS */
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.nav-icons img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.nav-icons img:hover{
+    transform:scale(1.08);
+}
+
+/* =========================
+   PRODUCTS SECTION
+========================= */
+
+.products-section{
+    padding:140px 65px 110px;
+    background:#fff;
+}
+.products-title{
+    text-align:center;
+    color:#c46a00;
+    font-family:'Times New Roman', Times, serif;
+    font-size:40px;
+    font-weight:400;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+/* GRID */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    column-gap:42px;
+    row-gap:55px;
+}
+
+.other-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(280px, 1fr));
+    max-width:1050px;
+    margin:0 auto;
+    column-gap:120px;
+    row-gap:55px;
+}
+
+.other-grid .product-card{
+    max-width:420px;
+    margin:0 auto;
+}
+
+.products-title{
+    margin-bottom:60px;
+}
+/* CARD */
+
+.product-card{
+    background:transparent;
+}
+
+/* IMAGE */
+
+.product-image img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    display:block;
+}
+
+/* INFO */
+
+.product-info{
+    padding-top:10px;
+}
+
+.product-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2px;
+}
+
+.product-top h3{
+    font-size:18px;
+    font-weight:700;
+}
+
+.product-price{
+    font-size:15px;
+    font-weight:700;
+}
+
+.product-desc{
+    font-size:14px;
+    color:#333;
+    font-style:italic;
+    margin-top:2px;
+    margin-bottom:10px;
+}
+
+/* BUTTONS */
+
+.product-buttons{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:10px;
+}
+
+.buy-btn,
+.cart-btn{
+    height:45px;
+    border:none;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.buy-btn{
+    width:150px;
+    background:#c46a00;
+    color:white;
+    font-weight:700;
+}
+
+.cart-btn{
+    width:150px;
+    background:#fffec8;
+    color:#111;
+    font-weight:700;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    background: #fffec8; 
+    padding:55px 90px 40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:120px;
+}
+
+.footer-left{
+    display:flex;
+    align-items:flex-start;
+    gap:150px;
+}
+
+.footer-column{
+    text-align:center;
+}
+
+.footer-column h3{
+    color:#c46a00;
+    font-family:'Times New Roman', Times, serif;
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:70px;
+}
+
+.footer-links div{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.footer a{
+    text-decoration:none;
+    color:#111;
+    font-size:18px;
+    transition:0.3s ease;
+}
+
+.footer a:hover{
+    color:#8f862f;
+}
+
+.footer-column.policies{
+    width:430px;
+}
+
+.footer-logo img{
+    width:420px;
+    object-fit:contain;
+    display:block;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        gap:15px;
+        padding:18px;
+    }
+
+    .nav-left{
+        gap:18px;
+        font-size:12px;
+    }
+
+    .nav-logo img{
+        width:140px;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .other-grid{
+        grid-template-columns:1fr;
+        column-gap:0;
+    }
+
+    .products-title{
+        font-size:28px;
+    }
+
+    .product-image img{
+        height:180px;
+    }
+
+    .product-buttons{
+        flex-direction:column;
+    }
+
+    .buy-btn,
+    .cart-btn{
+        width:100%;
+    }
+
+    .footer{
+        flex-direction:column;
+        gap:50px;
+        padding:40px 30px;
+    }
+
+    .footer-left{
+        flex-direction:column;
+        gap:50px;
+    }
+
+    .footer-links{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .footer-column.policies{
+        width:auto;
+    }
+
+    .footer-logo img{
+        width:240px;
+    }
+}
+
+/* ── Filter Bar ─────────────────────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 65px;        /* matches your .products-section side padding */
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #c46a00;   /* matches your brand orange */
+}
+
+.sort-select {
+    padding: 0.6rem 1rem;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.sort-select:focus {
+    border-color: #c46a00;
+}
+
+/* Responsive filter bar */
+@media (max-width: 900px) {
+    .filter-bar {
+        padding: 1rem 18px;
+        gap: 0.6rem;
+    }
+
+    .search-input {
+        min-width: 100%;
+    }
+
+    .sort-select {
+        flex: 1;
+    }
+}
+/* ── Filter Bar Toggle Animation ─────────────────────────────────────── */
+.filter-bar {
+    animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

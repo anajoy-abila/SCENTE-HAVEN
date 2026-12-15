@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Successful | Scenté Haven</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins', sans-serif; background:#fff; color:#111; min-height:100vh; display:flex; flex-direction:column; }
+
+/* HEADER */
+.header { background:#fffec8; height:120px; padding:0 34px; display:flex; align-items:center; justify-content:center; }
+.logo { width:350px; height:auto; object-fit:contain; }
+
+/* MAIN */
+.main { flex:1; display:flex; align-items:center; justify-content:center; }
+.order-number {
+    font-size: 16px;
+    font-weight: 600;
+    color: #c46a00;
+    background: #fff8ef;
+    border: 1px solid #f0d9b5;
+    padding: 10px 24px;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+.success-card {
+    text-align:center;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+/* BAGONG STYLE PARA SA PICTURE: Eksaktong proporsyon at sukat */
+.badge-img {
+    width: 350px;
+    height: 350px;
+    object-fit: contain;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity:0; }
+    100% { transform: scale(1); opacity:1; }
+}
+
+.success-title {
+    font-size:28px;
+    font-weight:600;
+    color:#111;
+    margin-top:10px;
+}
+
+.success-message {
+    font-size:20px;
+    color:#444;
+    line-height:1.8;
+}
+
+.continue-btn {
+    background:#c46a00;
+    color:white;
+    border:none;
+    padding:14px 36px;
+    font-size:15px;
+    font-weight:600;
+    border-radius:6px;
+    cursor:pointer;
+    font-family:'Poppins', sans-serif;
+    margin-top:10px;
+    transition:background 0.2s;
+}
+
+.continue-btn:hover { background:#a35800; }
+
+@media(max-width:480px){
+    .badge-img { width:110px; height:110px; }
+    .success-title { font-size:22px; }
+    .header { padding:15px 20px; }
+    .logo { width:130px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <img th:src="@{/image/logo2.png}" class="logo" alt="Scenté Haven Logo">
+</header>
+
+<main class="main">
+    <div class="success-card">
+        
+        <img th:src="@{/image/success-badge.png}" class="badge-img" alt="Success Badge">
+
+        <div class="success-title">Order Successful</div>
+        <div class="success-message">
+            Thank you for Ordering!<br>
+            Your Order is Successfully Placed
+        </div>
+        <div class="order-number" id="orderNumberDisplay"></div>
+        <button class="continue-btn" onclick="window.location.href='purchase'">Continue Shopping</button>
+    </div>
+</main>
+<script>
+    const orderNumber = sessionStorage.getItem('lastOrderNumber');
+    const display = document.getElementById('orderNumberDisplay');
+    if (orderNumber) {
+        display.textContent = `Order #${orderNumber}`;
+        sessionStorage.removeItem('lastOrderNumber');
+    } else {
+        display.style.display = 'none';
+    }
+</script>
+</body>
+</html>

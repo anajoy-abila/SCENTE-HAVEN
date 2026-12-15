@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenté Haven Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/login.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="top">
+        <div class="small-logo">
+            <!-- ✅ CHANGED: use th:src for Thymeleaf image paths -->
+            <img th:src="@{/image/logo2.png}" alt="logo" class="top-logo">
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- LEFT -->
+        <div class="left">
+            <!-- ✅ CHANGED: use th:src for Thymeleaf image paths -->
+            <img th:src="@{/image/logo1.png}" alt="logo" class="main-logo">
+        </div>
+
+        <!-- LOGIN CARD -->
+        <div class="login-card">
+
+            <h1>LOG IN</h1>
+
+            <!-- ✅ ADD: error message box (hidden until there's an error) -->
+            <div class="error-message" id="errorMessage"></div>
+
+            <form id="loginForm">
+
+                <label>Email</label>
+
+                <!-- ✅ CHANGED: id="username" → id="email" to match your API -->
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label>Password</label>
+
+                <div class="password-box">
+                    <input type="password" id="password"
+                           placeholder="Enter your password" required>
+                    <img
+                        th:src="@{/image/eye-open.png}"
+                        class="toggle-password"
+                        id="eyeIcon"
+                        onclick="togglePassword()"
+                        alt="eye icon">
+                </div>
+
+                <div class="forgot" onclick="openForgotModal()" style="cursor:pointer;">Forgot Password?</div>
+
+                <!-- ✅ ADD: id="loginBtn" so we can control it in JS -->
+                <button type="submit" id="loginBtn">LOG IN</button>
+
+            </form>
+
+            <div class="signup">
+                New to Scenté Haven?<br>
+                <!-- ✅ CHANGED: use Thymeleaf link -->
+                <a th:href="@{/sign-up}">Sign up</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="bottom-space"></div>
+
+
+<!-- FORGOT PASSWORD MODAL -->
+<div id="forgotModal" class="modal-overlay" onclick="handleModalClick(event)">
+  <div class="modal-card">
+    <h2 class="modal-title">Reset Password</h2>
+    <p class="modal-subtitle">Enter your email and we'll send you a reset link.</p>
+
+    <div class="error-message" id="forgotError"></div>
+    <div class="success-message" id="forgotSuccess"></div>
+
+    <label>Email</label>
+    <input type="email" id="forgotEmail" placeholder="Enter your email">
+
+    <button id="forgotBtn" onclick="submitForgotPassword()">Send Reset Link</button>
+    <button class="modal-cancel" onclick="closeForgotModal()">Cancel</button>
+  </div>
+</div>
+
+
+
+
+</div>
+
+<script th:src="@{/js/login.js}"></script>
+
+</body>
+</html>

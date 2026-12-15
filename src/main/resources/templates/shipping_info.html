@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Information | Scenté Haven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Poppins', sans-serif; background:#f5f5f5; color:#111; overflow-x: hidden; }
+
+        /* HEADER */
+        .header { background: #fffec8; padding: 15px 50px; display: flex; align-items: center; gap: 40px; }
+        .logo { width: 160px; }
+        .header-title { color: #c46a00; font-size: 28px; font-weight: 500; }
+        .back {
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #c46a00;
+            cursor: pointer;
+            margin-left: auto;   /* pushes it to the right side of the header */
+            transition: 0.2s ease;
+        }
+        .back:hover {
+            color: #a35800;
+            text-decoration: underline;
+        }
+        /* SHIPPING CONTENT LAYOUT */
+        .shipping-container { 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+            display: grid; 
+            grid-template-columns: 1fr 400px; 
+            gap: 40px; 
+        }
+
+        /* FORM SECTION */
+        .form-section h3 { color: #c46a00; margin-bottom: 20px; font-size: 24px; }
+        .form-row { display: flex; gap: 20px; margin-bottom: 15px; }
+        .input-group { flex: 1; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; }
+        .full-width { margin-bottom: 15px; }
+        .full-width label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        .full-width input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; }
+
+        /* ORDER SUMMARY SIDEBAR */
+        .summary-section { background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: fit-content; }
+        .summary-header { background: #fffec8; padding: 10px; font-weight: 700; color: #c46a00; margin-bottom: 20px; text-align: center; font-size: 14px; }
+        .order-item { display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .order-item img { width: 60px; height: 60px; object-fit: cover; margin-right: 15px; }
+        .item-info h4 { font-size: 14px; margin-bottom: 5px; }
+        .item-info p { font-size: 12px; margin: 2px 0; }
+        .price { margin-left: auto; font-weight: bold; }
+        .total-row { display: flex; justify-content: space-between; margin: 10px 0; font-size: 14px; }
+        .grand-total { font-size: 20px; font-weight: bold; color: #c46a00; border-top: 2px solid #eee; padding-top: 10px; }
+        .place-order-btn { width: 100%; background: #c46a00; color: #fff; padding: 15px; border: none; cursor: pointer; font-weight: bold; margin-top: 20px; }
+
+        /* FOOTER */
+        .footer { background: #fffec8; padding: 40px 40px 20px; display: flex; justify-content: center; align-items: center; gap: 40px; width: 100%; flex-wrap: wrap; margin-top: 50px; }
+        .footer-left { display: flex; align-items: flex-start; gap: 50px; }
+        .footer-column { text-align: center; }
+        .footer-column h3 { color: #c46a00; font-family: Georgia, serif; font-size: 32px; font-weight: 700; margin-bottom: 28px; }
+        .footer-links { display: flex; justify-content: center; gap: 70px; }
+        .footer-links div { display: flex; flex-direction: column; gap: 18px; }
+        .footer a { text-decoration: none; color: #111; font-size: 18px; text-align: center; transition: 0.3s ease; }
+        .footer a:hover { color: #8f862f; transform: translateX(4px); }
+        .footer-column.policies { width: 430px; }
+        .footer-logo img { max-width: 300px; width: 100%; object-fit: contain; display: block; }
+
+        @media(max-width:900px){
+            .shipping-container { grid-template-columns: 1fr; }
+            .footer { flex-direction:column; gap:30px; padding:40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img th:src="@{/image/logo2.png}" class="logo" alt="Scenté Haven Logo">
+        <h1 class="header-title">Shipping Information</h1>
+        <button class="back" onclick="history.back()">← Back</button>
+    </header>
+
+    <main class="shipping-container">
+        <!-- Form Section -->
+        <section class="form-section">
+            <h3>Shipping Details</h3>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" id="fname">
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" id="lname">
+                </div>
+            </div>
+            <div class="full-width">
+                <label>Email</label>
+                <input type="email" id="email">
+            </div>            
+            <div class="full-width">
+                <label>Address</label>
+                <input type="text" id="address">
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" id="city">
+                </div>
+                <div class="input-group">
+                    <label>ZIP Code</label>
+                    <input type="text" id="zip">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Province</label>
+                    <input type="text" id="province">
+                </div>
+                <div class="input-group">
+                    <label>Country</label>
+                    <input type="text" id="country">
+                </div>
+            </div>
+            <div class="full-width">
+                <label>Phone Number</label>
+                <input type="text" id="phone">
+            </div>
+            <label><input type="checkbox" id="saveInfo"> Save this information</label>
+        </section>
+
+        <!-- Sidebar Summary -->
+        <section class="summary-section">
+            <div class="summary-header">ORDER SUMMARY</div>
+            <div id="product-list-container"></div>
+            <div id="totals-container"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <div class="footer-column">
+                <h3>SHOP</h3>
+                <div class="footer-links">
+                    <div>
+                        <a th:href="@{/home}">Home</a>
+                        <a th:href="@{/home/all-products}">All Products</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-column policies">
+                <h3>POLICIES</h3>
+                <div class="footer-links">
+                    <div>
+                        <a th:href="@{/home/shipping-policy}">Shipping Policy</a>
+                        <a th:href="@{/home/returns-and-refunds}">Returns &amp; Refunds</a>
+                    </div>
+
+                    <div>
+                        <a th:href="@{/home/terms-and-policies}">Terms &amp; Policies</a>
+                        <a th:href="@{/home/privacy-policy}">Privacy Policies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-logo">
+            <img th:src="@{/image/logo2.png}" alt="Footer Logo">
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+    // ← changed from localStorage to sessionStorage
+    const savedItems = JSON.parse(sessionStorage.getItem('shippingItems')) || [];
+    const container = document.getElementById('product-list-container');
+    const totalsContainer = document.getElementById('totals-container');
+
+    let subtotal = 0;
+
+    if (savedItems.length === 0) {
+        container.innerHTML = "<p>No items selected.</p>";
+        totalsContainer.innerHTML = "";
+        return;
+    }
+
+    let htmlList = "";
+    savedItems.forEach(item => {
+        const price    = Number(item.productPrice);   // ← was item.price
+        const quantity = item.quantity;
+        const total    = Number(item.itemTotal);      // ← was item.price * item.quantity
+        subtotal += total;
+
+        htmlList += `
+            <div class="order-item">
+                <img src="${item.productImageUrl}" alt="${item.productName}">  <!-- ← was item.img -->
+                <div class="item-info">
+                    <h4>${item.productName}</h4>       <!-- ← was item.name -->
+                    <p>₱${price.toLocaleString('en-US', {minimumFractionDigits: 2})} each</p>
+                    <p>Qty: ${quantity}</p>
+                </div>
+                <div class="price">
+                    ₱${total.toLocaleString('en-US', {minimumFractionDigits: 2})}
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = htmlList;
+
+    // Totals — unchanged
+    const tax       = subtotal * 0.12;
+    const shipping  = 100.00;
+    const discount  = 100.00;
+    const grandTotal = subtotal + tax + shipping - discount;
+
+    totalsContainer.innerHTML = `
+        <div class="total-row"><span>Merchandise Subtotal:</span> <span>₱${subtotal.toFixed(2)}</span></div>
+        <div class="total-row"><span>Tax (12% VAT):</span> <span>₱${tax.toFixed(2)}</span></div>
+        <div class="total-row"><span>Shipping Fee:</span> <span>₱${shipping.toFixed(2)}</span></div>
+        <div class="total-row"><span>Shipping Discount:</span> <span>-₱${discount.toFixed(2)}</span></div>
+        <div class="total-row grand-total"><span>Order Total:</span> <span>₱${grandTotal.toFixed(2)}</span></div>
+        <button class="place-order-btn" id="placeOrderBtn">Place Order</button>
+    `;
+
+    function fillForm(data) {
+    if (data.firstName) document.getElementById('fname').value    = data.firstName;
+    if (data.lastName)  document.getElementById('lname').value    = data.lastName;
+    if (data.email)     document.getElementById('email').value    = data.email;
+    if (data.address)   document.getElementById('address').value  = data.address;
+    if (data.city)      document.getElementById('city').value     = data.city;
+    if (data.zip)       document.getElementById('zip').value      = data.zip;
+    if (data.province)  document.getElementById('province').value = data.province;
+    if (data.country)   document.getElementById('country').value  = data.country;
+    if (data.phone)     document.getElementById('phone').value    = data.phone;
+    }
+
+
+    document.getElementById("placeOrderBtn").addEventListener("click", function() {
+        const buyerInfo = {
+            firstName : document.getElementById('fname').value,
+            lastName  : document.getElementById('lname').value,
+            email     : document.getElementById('email').value,
+            address   : document.getElementById('address').value,
+            city      : document.getElementById('city').value,
+            zip       : document.getElementById('zip').value,
+            province  : document.getElementById('province').value,  // used as 'state' on checkout.html
+            country   : document.getElementById('country').value,
+            phone     : document.getElementById('phone').value
+        };
+
+        if (document.getElementById('saveInfo').checked) {
+            localStorage.setItem('savedShippingInfo', JSON.stringify(buyerInfo));
+        }
+
+        // checkout.html reads this exact key
+        localStorage.setItem('buyerInfo', JSON.stringify(buyerInfo));
+
+        // shippingItems stays in sessionStorage — checkout.html reads it from there too
+        window.location.href = "checkout";
+    });
+};
+    </script>
+
+</body>
+</html>
